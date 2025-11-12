@@ -1,0 +1,21 @@
+import axios from 'axios';
+import { API_URL } from './constans';
+
+const tmdb = axios.create({
+    baseURL: API_URL,
+    timeout: 1000,
+    headers: {
+        'Content-Type' : 'application/json',
+    },
+});
+
+
+tmdb.interceptors.response.use(
+    response => response,
+    error => {
+        console.error('Error TMDB API:' , error);
+        return Promise.reject(error);
+    }
+);
+
+export default tmdb;
